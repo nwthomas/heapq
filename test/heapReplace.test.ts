@@ -10,7 +10,7 @@ describe(heapReplace.name, () => {
         expect(heap).toEqual([2, 3, 4]);
     });
 
-    it("should return undefined when the heap is empty", () => {
+    it("should push the value onto an empty heap and return undefined", () => {
         const heap: number[] = [];
         const result = heapReplace(heap, 4);
         expect(result).toBeUndefined();

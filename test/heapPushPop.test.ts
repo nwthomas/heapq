@@ -37,9 +37,10 @@ describe(heapPushPop.name, () => {
         expect(heap).toEqual([20, 5, 10]);
     });
 
-    it("should return undefined when used on an empty array", () => {
+    it("should return the pushed value and leave the heap unchanged when used on an empty array", () => {
         const heap: number[] = [];
         const result = heapPushPop(heap, 4);
         expect(result).toBe(4);
+        expect(heap).toEqual([]);
     });
 });
