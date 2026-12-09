@@ -35,15 +35,22 @@ This is a TypeScript implementation of Python's heapq module, providing a min-he
 
 ### Core Heap Operations
 
-The library provides five main heap operations that mirror Python's heapq API, each in its own file:
+The library provides eight main heap operations that mirror Python's heapq API, each in its own file:
 
-- `src/heapPush.ts` - `heappush(heap, value, cmp?)` - Add element while maintaining heap invariant
-- `src/heapPop.ts` - `heappop(heap, cmp?)` - Remove and return smallest element
-- `src/heapPushPop.ts` - `heappushpop(heap, value, cmp?)` - Push then pop (more efficient than separate operations)
-- `src/heapReplace.ts` - `heapreplace(heap, value, cmp?)` - Pop then push (more efficient than separate operations)
-- `src/heapify.ts` - `heapify(heap, cmp?)` - Transform array into valid heap in-place
+- `src/heapPush.ts` - `heapPush(heap, value, options?)` - Add element while maintaining heap invariant
+- `src/heapPop.ts` - `heapPop(heap, options?)` - Remove and return smallest element
+- `src/heapPushPop.ts` - `heapPushPop(heap, value, options?)` - Push then pop (more efficient than separate operations)
+- `src/heapReplace.ts` - `heapReplace(heap, value, options?)` - Pop then push (more efficient than separate operations)
+- `src/heapify.ts` - `heapify(heap, options?)` - Transform array into valid heap in-place
+- `src/merge.ts` - `merge(iterables, options?)` - Lazily merge multiple sorted iterables in sorted order
+- `src/nLargest.ts` - `nLargest(iterable, n, options?)` - Return the n largest values in descending order
+- `src/nSmallest.ts` - `nSmallest(iterable, n, options?)` - Return the n smallest values in ascending order
 
-All operations accept an optional custom comparator function.
+All operations accept an optional `Options<T>` object carrying a custom `comparator` function.
+
+Note on empty-heap behavior: unlike Python's heapq (which raises `IndexError`), `heapPop`,
+`heapPushPop`, and `heapReplace` return `undefined` on an empty heap. `heapReplace` pushes the
+value onto the empty heap; `heapPushPop` discards it.
 
 ### Heap Utilities (`src/utils.ts`)
 
@@ -51,15 +58,17 @@ Contains the core heap algorithms (prefixed with `_` to indicate internal use):
 
 - `_siftDown(heap, index, cmp)` - Restore heap property by moving element down (used when parent > children)
 - `_siftUp(heap, index, cmp)` - Restore heap property by moving element up (used when child < parent)
-- `_defaultComparator(a, b)` - Default min-heap comparator (returns `a < b`)
+- `_defaultMinHeapComparator(a, b)` - Default min-heap comparator (returns `a < b`)
+- `_swapIndicesInPlace(heap, indexOne, indexTwo)` - Swap two elements in an array
 - Helper functions use bitwise operations for performance:
-    - `getLeftChildIndex(index)` - Left child: `(index << 1) + 1`
-    - `getRightChildIndex(index)` - Right child: `(index << 1) + 2`
-    - `getParentIndex(index)` - Parent: `(index - 1) >> 1`
+    - `_getLeftChildIndex(index)` - Left child: `(index << 1) + 1`
+    - `_getRightChildIndex(index)` - Right child: `(index << 1) + 2`
+    - `_getParentIndex(index)` - Parent: `(index - 1) >> 1`
 
 ### Type System (`src/types.ts`)
 
 - `Comparator<T>` - Function type `(a: T, b: T) => boolean` for custom ordering
+- `Options<T>` - Options object with an optional `comparator?: Comparator<T>` property
 
 ### Design Principles
 
@@ -88,6 +97,9 @@ The package provides granular exports for better tree-shaking:
 - `@nwthomas/heapq/heapPush` - Just heappush function
 - `@nwthomas/heapq/heapPushPop` - Just heappushpop function
 - `@nwthomas/heapq/heapReplace` - Just heapreplace function
+- `@nwthomas/heapq/merge` - Just merge function
+- `@nwthomas/heapq/nLargest` - Just nLargest function
+- `@nwthomas/heapq/nSmallest` - Just nSmallest function
 - `@nwthomas/heapq/types` - Just TypeScript types
 
 ## Release Workflow

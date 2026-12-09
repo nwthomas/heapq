@@ -3,7 +3,7 @@ import { describe, expect, it } from "bun:test";
 import { heapPop } from "../src/heapPop";
 
 describe(heapPop.name, () => {
-    it("should pop the root element of the hea and return it and sift up values for min heap", () => {
+    it("should pop the root element of the heap and return it and sift down values for min heap", () => {
         const heap = [1, 3, 2];
         const result = heapPop(heap);
         expect(result).toBe(1);
